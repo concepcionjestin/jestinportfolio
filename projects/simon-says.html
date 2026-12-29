@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino Simon Says | Jestin Concepcion</title>
+<meta name="description" content="A memory game built on an Arduino, with a playable version.">
+<meta property="og:title" content="Arduino Simon Says | Jestin Concepcion">
+<meta property="og:description" content="A memory game built on an Arduino, with a playable version.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://concepcionjestin.github.io/jestinportfolio/projects/simon-says.html">
+<link rel="canonical" href="https://concepcionjestin.github.io/jestinportfolio/projects/simon-says.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231b1c1e'/%3E%3Cpath d='M0 16h16V0' stroke='%23e3122d' stroke-width='3' fill='none'/%3E%3Cpath d='M9 23 23 9' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../index.html">Jestin Concepcion</a>
+  <nav aria-label="Main">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#coursework">Coursework</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="https://docs.google.com/document/d/1_fGAcaG-Rj20wQx2DhsCV5er49JLk9wd/edit" target="_blank" rel="noopener noreferrer">Résumé</a>
+  </nav>
+</header>
+<main id="main">
+<section class="band top"><div class="in"><h1>Arduino Simon Says</h1><p>A memory game on an Arduino. It lights up a sequence, and you repeat it. Each round adds one more light.</p><p class="soft">Embedded programming. Arduino, LEDs, input checking</p></div></section>
+<section class="band plate" style="padding-block:clamp(28px,4vw,56px)"><div class="in demo"><div class="simon"><button type="button" data-pad style="--c:#ff3348" aria-label="Red"></button><button type="button" data-pad style="--c:#1fc865" aria-label="Green"></button><button type="button" data-pad style="--c:#2f8cff" aria-label="Blue"></button><button type="button" data-pad style="--c:#ffc421" aria-label="Yellow"></button></div>
+<div><h2>Play it here</h2><p id="say" aria-live="polite">Press start, watch the lights, then repeat them.</p>
+<div class="tally"><div><b id="level">0</b>level</div><div><b id="best">0</b>best</div></div>
+<div class="row"><button class="btn" type="button" id="start">Start</button></div>
+<p class="note">This version was made for the page. It follows the same steps as the game on the Arduino, with tones at the pitches of the original Simon.</p></div></div></section>
+<section class="band"><div class="in"><h2>How the game works</h2><ul class="steps"><li><b>Generate</b>Pick a light and add it to the sequence</li><li><b>Show</b>Play the whole sequence back on the LEDs</li><li><b>Read</b>Wait for each button press and light it up as feedback</li><li><b>Compare</b>Check it against the sequence, then go up a level or end the game</li></ul></div></section>
+<section class="band" style="padding-top:0"><div class="in"><img src="../images/project-simon.jpg" alt="3D model of an Arduino wired to a breadboard with four colored LEDs and four buttons. The green LED is lit." width="1200" height="900" loading="lazy" style="display:block;width:100%;max-width:900px"><p class="soft" style="margin-top:12px;font-size:15px">An illustration of the parts, not a photo of my board.</p></div></section>
+<section class="band plate" style="padding-block:40px"><div class="in next"><a href="../index.html#projects">All projects</a><a href="frisbees.html">Next: The flight of frisbees</a></div></section>
+</main>
+<footer><div class="in"><span>© 2026 Jestin Concepcion</span><a href="https://www.linkedin.com/in/jestin-concepcion-11b142268/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+<script src="../js/sound-data.js" defer></script><script src="../js/sound.js" defer></script><script src="../js/simon.js" defer></script>
+</body>
+</html>

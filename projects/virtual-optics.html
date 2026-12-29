@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Optics Simulations | Jestin Concepcion</title>
+<meta name="description" content="A website with 27 optics simulations, five virtual labs and three team projects.">
+<meta property="og:title" content="Virtual Optics Simulations | Jestin Concepcion">
+<meta property="og:description" content="A website with 27 optics simulations, five virtual labs and three team projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://concepcionjestin.github.io/jestinportfolio/projects/virtual-optics.html">
+<link rel="canonical" href="https://concepcionjestin.github.io/jestinportfolio/projects/virtual-optics.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231b1c1e'/%3E%3Cpath d='M0 16h16V0' stroke='%23e3122d' stroke-width='3' fill='none'/%3E%3Cpath d='M9 23 23 9' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../index.html">Jestin Concepcion</a>
+  <nav aria-label="Main">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#coursework">Coursework</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="https://docs.google.com/document/d/1_fGAcaG-Rj20wQx2DhsCV5er49JLk9wd/edit" target="_blank" rel="noopener noreferrer">Résumé</a>
+  </nav>
+</header>
+<main id="main">
+<section class="band top"><div class="in"><h1>Virtual Optics Simulations</h1><p>A website that connects an optics textbook to the lab. Read a topic in 3D, try it in a live simulation, then check it against Zemax, theory and bench data.</p><p class="soft">Co-developer, with Y. Hong and F. Qamar. Fall 2026. Zemax OpticStudio, Python</p></div></section>
+<section class="band plate" style="padding-block:clamp(28px,4vw,56px)"><div class="in demo"><div class="spin"><div class="ghost" id="ghost" role="img" aria-label="3D model of our Pepper's Ghost display. A red car floats between four clear panels above a flat screen."><img src="../images/project-pepper.jpg" alt="" width="1200" height="900"></div><span class="drag" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Drag to spin</span></div>
+<div><h2>Pepper's Ghost, from four sides</h2><p>Our team modeled a display that makes a flat screen look like a floating object. The screen shows four views of a car, and each clear panel reflects one of them toward the person on that side.</p>
+<div class="ctl"><label for="walk">Walk around it <output id="side" for="walk"></output></label><input id="walk" type="range" min="0" max="360" step="1" value="24"></div>
+<p class="note">The yellow line is the real path of the light. The blue dashes show where your eye thinks it came from. Drawn to the size of our model, which was simulated in Zemax.</p>
+<div class="row" style="margin-top:24px"><a class="btn" href="https://yurihong0816.github.io/eecs438/" target="_blank" rel="noopener noreferrer">Visit the website</a><a class="btn line" href="https://yurihong0816.github.io/eecs438/#holo" target="_blank" rel="noopener noreferrer">See this display</a></div></div></div></section>
+<section class="band" style="padding-bottom:0"><div class="in demo"><div class="view" style="background:#000"><img src="../images/optics-fringes.jpg" alt="Rings of light on a black background" width="554" height="553" style="display:block;width:100%;max-width:554px;margin:auto"></div>
+<div><h2>21 mirror positions, automated</h2><p>I used Python to run 21 Zemax cases of a Michelson interferometer, moving and tilting one mirror and reproducing the fringes we expected.</p>
+<p style="margin-top:14px">Moving the mirror by 0.2 mm passes about 752 fringes. This ring pattern is one of the 21 results.</p></div></div></section>
+<section class="band"><div class="in split"><div><h2>The problem</h2><p>Optics is hard to picture. A textbook gives the equation, a simulation shows the behavior and a lab gives the measurement, but a student usually meets them in separate places.</p></div>
+<div><h2>The goal</h2><p>Put all three side by side for each topic, and always say which numbers were measured, which were simulated and which came from theory.</p></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>What we built</h2>
+<ul class="steps"><li><b>27 simulations</b>From thin lenses and polarization to laser pulses, each linked to a lesson</li><li><b>5 virtual labs</b>Geometric optics, polarization, diffraction, coherence and lasers</li><li><b>3 team projects</b>A fiber vibration sensor, a Pepper's Ghost display and SEA-SPIDER, a way to measure ultrashort pulses</li><li><b>Zemax models</b>My models cover interferometry, fiber sensing, holography and SEA-SPIDER</li></ul></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Results</h2><div class="scroll" style="margin-top:24px"><table><thead><tr><th>Part of the site</th><th>Result</th><th>Source</th></tr></thead><tbody>
+<tr><td>Michelson interferometer</td><td>21 fringe maps</td><td>Zemax</td></tr>
+<tr><td>Fiber vibration sensor</td><td>11.25 mV peak signal at 5 Hz</td><td>Simulation</td></tr>
+<tr><td>Pepper's Ghost display</td><td>0.968 to 0.990 match to the source image</td><td>Zemax</td></tr>
+<tr><td>Laser threshold</td><td>2.69 W pump power</td><td>Bench data</td></tr>
+<tr><td>Laser pulse duration</td><td>About 74 fs</td><td>Bench data</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:16px;font-size:15px">The three team projects are simulated and were not built as hardware.</p></div></section>
+<section class="band plate" style="padding-block:40px"><div class="in next"><a href="../index.html#projects">All projects</a><a href="thermal-occupancy.html">Next: Thermal occupancy detection</a></div></section>
+</main>
+<footer><div class="in"><span>© 2026 Jestin Concepcion</span><a href="https://www.linkedin.com/in/jestin-concepcion-11b142268/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+<script src="../js/sound-data.js" defer></script><script src="../js/sound.js" defer></script><script type=module src="../js/ghost3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optical cloaking | Jestin Concepcion</title>
+<meta name="description" content="How light can be steered or cancelled to hide an object: mirrors, metamaterials, plasmonic shells and metasurfaces.">
+<meta property="og:title" content="Optical cloaking | Jestin Concepcion">
+<meta property="og:description" content="How light can be steered or cancelled to hide an object: mirrors, metamaterials, plasmonic shells and metasurfaces.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://concepcionjestin.github.io/jestinportfolio/projects/optical-cloaking.html">
+<link rel="canonical" href="https://concepcionjestin.github.io/jestinportfolio/projects/optical-cloaking.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231b1c1e'/%3E%3Cpath d='M0 16h16V0' stroke='%23e3122d' stroke-width='3' fill='none'/%3E%3Cpath d='M9 23 23 9' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../index.html">Jestin Concepcion</a>
+  <nav aria-label="Main">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#coursework">Coursework</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="https://docs.google.com/document/d/1_fGAcaG-Rj20wQx2DhsCV5er49JLk9wd/edit" target="_blank" rel="noopener noreferrer">Résumé</a>
+  </nav>
+</header>
+<main id="main">
+<section class="band top"><div class="in"><h1>Optical cloaking</h1><p>We made a video that teaches how an object can be hidden from light. It covers the main ways to do it, what each one can and cannot hide, and where the research is going.</p><p class="soft">With a team of three.</p><div class="row" style="margin-top:22px"><a class="btn" href="https://www.youtube.com/watch?v=VUiCAupWPpk" target="_blank" rel="noopener noreferrer">Watch the video</a></div></div></section>
+<section class="band plate" style="padding-block:clamp(28px,4vw,56px)"><div class="in demo"><div class="wide"><div class="choice" role="group" aria-label="Way to hide the object"><button type="button" data-way="shell" aria-pressed="true">Metamaterial</button><button type="button" data-way="mirrors" aria-pressed="false">Mirrors</button><button type="button" data-way="cancel" aria-pressed="false">Cancel it</button><button type="button" data-way="skin" aria-pressed="false">Thin skin</button></div>
+<div class="view"><canvas id="cloak" width="960" height="640" role="img" aria-label="Light meeting an object, with and without a cloak"></canvas></div></div>
+<div><h2 id="way">Bend it with a metamaterial</h2><p id="how"></p>
+<div class="choice" role="group" aria-label="Cloak" style="margin-top:20px"><button type="button" data-on="1" aria-pressed="true">Cloak on</button><button type="button" data-on="0" aria-pressed="false">Cloak off</button></div>
+<dl aria-live="polite"><dt>What the viewer sees</dt><dd id="seen"></dd><dt>The catch</dt><dd id="catch"></dd></dl>
+<p class="note" id="about"></p></div></div></section>
+<section class="band"><div class="in split"><div><h2>What a perfect cloak has to do</h2><p>We see an object because it changes the light around it. If the light leaves exactly as it arrived, with the same brightness, timing and direction, there is nothing to see.</p><p>Any change in one of those three gives the object away.</p></div>
+<div><h2>Two main ideas</h2><p><b>Send the light around it.</b> Angled mirrors do this in a simple way. Metamaterials do it smoothly, by changing how fast light moves from point to point.</p><p><b>Cancel what it scatters.</b> A plasmonic shell makes an equal and opposite wave, so the light from the object disappears.</p></div></div></section><section class="band"><div class="in"><h2>Inside a metamaterial cloak</h2><p style="margin-top:16px">The light behaves like a river around a rock. It splits, goes around and joins again on the other side.</p>
+<div class="parts"><div class="map"><img src="../images/project-cloaking.jpg" alt="3D view of a yellow cylinder inside rings of small copper shapes. White lines of light curve around the cylinder and leave as straight as they came in." width="1200" height="900"><span style="left:9%;top:24%">1</span><span style="left:31%;top:50%">2</span><span style="left:50.5%;top:40.8%">3</span><span style="left:90%;top:54%">4</span></div><ol><li><b>Incoming light</b>Flat waves, shown as red and blue stripes, move toward the object.</li><li><b>Metamaterial shell</b>Rings of tiny metal shapes, each smaller than the wavelength, set how the wave bends.</li><li><b>Hidden object</b>No light reaches it, so it casts no shadow.</li><li><b>Outgoing light</b>The waves are flat again, as if nothing were there.</li></ol></div>
+<p class="soft" style="margin-top:16px;font-size:15px">An illustration, not to scale. The light paths and stripes follow the published equations for an ideal shell.</p></div></section><section class="band" style="padding-top:0"><div class="in"><h2>Our video</h2><div class="video"><iframe src="https://www.youtube.com/embed/VUiCAupWPpk" title="Our video on optical cloaking" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<p style="margin-top:14px"><a href="https://www.youtube.com/watch?v=VUiCAupWPpk" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Where it stands</h2><ul class="steps three"><li><b>Where it could help</b>Stealth, antennas and wireless links, and sensors or imaging that need less interference</li><li><b>What holds it back</b>Most designs work for one angle, one polarization and a narrow range of colors. Visible light needs nanoscale structures, and larger objects are harder.</li><li><b>What is next</b>Metasurfaces that sense the incoming wave and adjust themselves in milliseconds</li></ul>
+<p style="margin-top:32px">Our takeaway was that light can be bent, cancelled and rebuilt, but an everyday invisibility cloak is still research.</p></div></section>
+<section class="band" style="padding-top:0"><div class="in sources"><h2 style="font-size:28px;margin-bottom:16px">Sources we used</h2><ul><li>Pendry, Schurig and Smith, “Controlling electromagnetic fields.” <a href="https://doi.org/10.1126/science.1125907" target="_blank" rel="noopener noreferrer">Science, 2006</a></li><li>Valentine and others, “An optical cloak made of dielectrics.” <a href="https://doi.org/10.1038/nmat2461" target="_blank" rel="noopener noreferrer">Nature Materials, 2009</a></li><li>Ni and others, “An ultrathin invisibility skin cloak for visible light.” <a href="https://doi.org/10.1126/science.aac9411" target="_blank" rel="noopener noreferrer">Science, 2015</a></li><li>Khan and others, a review of optical cloaking. <a href="https://doi.org/10.1016/j.ijleo.2023.171575" target="_blank" rel="noopener noreferrer">Optik, 2024</a></li><li>Zhao and others, an adaptive metasurface cloaking tunnel. <a href="https://doi.org/10.1186/s43074-025-00224-0" target="_blank" rel="noopener noreferrer">PhotoniX, 2026</a></li></ul></div></section>
+<section class="band plate" style="padding-block:40px"><div class="in next"><a href="../index.html#projects">All projects</a><a href="headlight-beams.html">Next: Headlight beam modeling</a></div></section>
+</main>
+<footer><div class="in"><span>© 2026 Jestin Concepcion</span><a href="https://www.linkedin.com/in/jestin-concepcion-11b142268/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+<script src="../js/sound-data.js" defer></script><script src="../js/sound.js" defer></script><script src="../js/cloak.js" defer></script>
+</body>
+</html>

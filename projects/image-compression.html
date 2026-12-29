@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image compression codec | Jestin Concepcion</title>
+<meta name="description" content="A custom lossy codec for 16 bit images, benchmarked against JPEG on 14 test images.">
+<meta property="og:title" content="Image compression codec | Jestin Concepcion">
+<meta property="og:description" content="A custom lossy codec for 16 bit images, benchmarked against JPEG on 14 test images.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://concepcionjestin.github.io/jestinportfolio/projects/image-compression.html">
+<link rel="canonical" href="https://concepcionjestin.github.io/jestinportfolio/projects/image-compression.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231b1c1e'/%3E%3Cpath d='M0 16h16V0' stroke='%23e3122d' stroke-width='3' fill='none'/%3E%3Cpath d='M9 23 23 9' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../index.html">Jestin Concepcion</a>
+  <nav aria-label="Main">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#coursework">Coursework</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="https://docs.google.com/document/d/1_fGAcaG-Rj20wQx2DhsCV5er49JLk9wd/edit" target="_blank" rel="noopener noreferrer">Résumé</a>
+  </nav>
+</header>
+<main id="main">
+<section class="band top"><div class="in"><h1>Image compression codec</h1><p>We designed a lossy compression codec for 16 bit images and measured how it compares with JPEG at the same file size.</p><p class="soft">Team project. DCT, SVD / PCA, DPCM, Huffman, ANS, PSNR, SSIM.</p><div class="row" style="margin-top:22px"><a class="btn" href="https://tdvalencia.github.io/image-compression/" target="_blank" rel="noopener noreferrer">Visit the website</a></div></div></section>
+<section class="band plate" style="padding-block:clamp(28px,4vw,56px)"><div class="in demo"><div class="view"><canvas data-figure="dct" width="960" height="600" role="img" aria-label="A drawn winter road. The left half is the original and the right half is rebuilt from fewer DCT coefficients."></canvas></div>
+<div><h2>Try the core idea</h2><p>The picture is split into 8 by 8 blocks, and each block becomes 64 frequencies. Most of what we see sits in the lowest few, so the rest can be dropped.</p>
+<div class="ctl"><label for="keep">Frequencies kept <output id="kept" for="keep"></output></label><input id="keep" type="range" min="1" max="64" value="4"></div>
+<p>PSNR of the right half: <b><output id="psnr" for="keep"></output></b></p>
+<p class="note">Left is the original, right is rebuilt. This runs in your browser on a drawing made for this page. It shows the DCT step only, not our full codec.</p></div></div></section>
+<section class="band"><div class="in"><h2>From picture to frequencies</h2><p style="margin-top:16px">This is why a picture can shrink so much without looking very different.</p>
+<div class="parts"><div class="map"><img src="../images/project-compression.jpg" alt="A winter road picture. One small block is enlarged into 64 pixels, then drawn as 64 bars, where only a few are tall." width="1200" height="900"><span style="left:22.3%;top:13%">1</span><span style="left:24.7%;top:77.1%">2</span><span style="left:60.6%;top:40.6%">3</span><span style="left:82.1%;top:88%">4</span></div><ol><li><b>The picture</b>It is cut into blocks of 8 by 8 pixels.</li><li><b>One block</b>64 pixels, often close to the same color.</li><li><b>Low frequencies</b>The few tall bars hold most of what we see, so they matter most.</li><li><b>High frequencies</b>Most are close to zero, so they take very little space to store.</li></ol></div>
+<p class="soft" style="margin-top:16px;font-size:15px">Drawn from a real block of this picture. Bar heights are scaled so the small ones can be seen.</p></div></section><section class="band" style="padding-top:0"><div class="in"><h2>Results</h2>
+<p style="margin-top:16px">Average compression ratio across 14 test images, for the three versions of the codec that we benchmarked.</p>
+<div class="bars"><span>Hybrid Huffman</span><i class="hot" style="width:100%">100:1</i><span>DCT Huffman</span><i style="width:78%">78:1</i><span>DCT ANS</span><i style="width:60%">60:1</i></div>
+<div class="scroll"><table><thead><tr><th>Average quality</th><th>PSNR, ours</th><th>PSNR, JPEG</th><th>SSIM, ours</th><th>SSIM, JPEG</th></tr></thead><tbody>
+<tr><td>Hybrid Huffman</td><td>31.13 dB</td><td>34.32 dB</td><td>0.789</td><td>0.864</td></tr>
+<tr><td>DCT Huffman</td><td>31.40 dB</td><td>35.24 dB</td><td>0.818</td><td>0.870</td></tr>
+<tr><td>DCT ANS</td><td>31.57 dB</td><td>35.62 dB</td><td>0.825</td><td>0.878</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:16px;font-size:15px">Ratios are approximate. JPEG was matched to the file size of each of our versions.</p></div></section>
+<section class="band" style="padding-top:0"><div class="in split"><div><h2>How it works</h2><ul><li>SVD / PCA separates color information so that less of it repeats between channels.</li><li>An 8 by 8 DCT turns each block into frequencies.</li><li>Quantization and DPCM reduce the data that is left.</li><li>Huffman or ANS coding packs the result into fewer bits.</li></ul></div>
+<div><h2>What we learned</h2><p>JPEG kept better average quality at the same file size in all three comparisons. The hybrid version compressed the most, but it also had the lowest quality of the three.</p><p>Two causes stood out. Our encoder stored trailing zeros one at a time, where JPEG ends the block early. Our quantization matrix was also more uniform than the one JPEG uses. Those are the first things to improve.</p></div></div></section>
+<section class="band plate" style="padding-block:40px"><div class="in next"><a href="../index.html#projects">All projects</a><a href="optical-cloaking.html">Next: Optical cloaking</a></div></section>
+</main>
+<footer><div class="in"><span>© 2026 Jestin Concepcion</span><a href="https://www.linkedin.com/in/jestin-concepcion-11b142268/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+<script src="../js/sound-data.js" defer></script><script src="../js/sound.js" defer></script><script src="../js/figures.js" defer></script>
+</body>
+</html>

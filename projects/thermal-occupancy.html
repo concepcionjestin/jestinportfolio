@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal occupancy detection | Jestin Concepcion</title>
+<meta name="description" content="A doorway people counter built with an ESP32 and a 32 by 24 MLX90640 thermal camera.">
+<meta property="og:title" content="Thermal occupancy detection | Jestin Concepcion">
+<meta property="og:description" content="A doorway people counter built with an ESP32 and a 32 by 24 MLX90640 thermal camera.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://concepcionjestin.github.io/jestinportfolio/projects/thermal-occupancy.html">
+<link rel="canonical" href="https://concepcionjestin.github.io/jestinportfolio/projects/thermal-occupancy.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231b1c1e'/%3E%3Cpath d='M0 16h16V0' stroke='%23e3122d' stroke-width='3' fill='none'/%3E%3Cpath d='M9 23 23 9' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../index.html">Jestin Concepcion</a>
+  <nav aria-label="Main">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#coursework">Coursework</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="https://docs.google.com/document/d/1_fGAcaG-Rj20wQx2DhsCV5er49JLk9wd/edit" target="_blank" rel="noopener noreferrer">Résumé</a>
+  </nav>
+</header>
+<main id="main">
+<section class="band top"><div class="in"><h1>Thermal occupancy detection</h1><p>A doorway sensor that counts the people in a room without filming them. It reads heat on a 32 by 24 grid, so it never captures an identifiable image.</p><p class="soft">Team lead, with Reid Cooper and Shreyan Banerjee. Fall 2026. MLX90640, ESP32, KiCad, I²C, Wi-Fi</p></div></section>
+<section class="band plate" style="padding-block:clamp(28px,4vw,56px)"><div class="in demo"><div class="axes"><span>32 columns</span><span>24 rows</span><canvas data-figure="thermal" width="960" height="720" role="img" aria-label="Simulated 32 by 24 thermal image of a person in a doorway"></canvas></div>
+<div><h2>What the MLX90640 sees</h2><p>Every frame is 32 × 24, or 768 temperature readings. Pixels 2 °C warmer than the room are grouped together, and each group is counted as it crosses the middle.</p>
+<div class="tally" aria-live="polite"><div><b id="inside">0</b>in the room</div><div><b id="hot">0</b>warm pixels per group</div></div>
+<div class="row"><button class="btn" data-walk="1,12">One person in</button><button class="btn" data-walk="1,4.2,19.8">Two people, apart</button><button class="btn" data-walk="1,7.5,16.5">Two people, touching</button><button class="btn line" id="out" data-walk="-1,12">One person out</button></div>
+<p class="note">A simulation made for this page that follows our steps, not recorded sensor data. One person covers about 200 pixels, so a group of 350 or more counts as two people.</p></div></div></section>
+<section class="band"><div class="in"><h2>The prototype</h2><div class="photos"><figure><img src="../images/thermal-prototype.jpg" alt="Our prototype: a thermal camera, a green circuit board and an ESP32 on a gray 3D printed mount" width="1100" height="1100"><figcaption>The finished counter, with the MLX90640 camera at the front</figcaption></figure><figure><img src="../images/thermal-mount.png" alt="CAD model of the mount with the camera, circuit board and battery slot" width="1100" height="767" style="object-fit:contain;background:#fff"><figcaption>The 3D printed mount, which holds the camera, circuit board and battery</figcaption></figure></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Test, refine, repeat</h2>
+<p style="margin-top:16px">We worked in a loop. We recorded thermal data for different ways people walk through a door, changed the code based on what we saw, and ran the tests again.</p>
+<ul class="steps"><li><b>Learn the room</b>Average about 16 frames of the empty doorway at startup</li><li><b>Find people</b>Mark warm pixels, then use a flood fill to join them into groups</li><li><b>Track them</b>Match each group to the nearest one in the last frame, even when two merge</li><li><b>Count</b>Add or subtract when a track crosses the middle, then send the count over Wi-Fi</li></ul></div></section>
+<section class="band plate"><div class="in split"><div><h2>How well it worked</h2><p>We tailored the code to our doorway and the situations we had to handle, and it was reliable. On Demo Day it did very well when everyone walked through, and it counted two people side by side when there was space between them.</p><p>The full build cost $82.26, including $54.99 for the camera.</p></div>
+<div><h2>What I would do differently</h2><p>Two people within about four inches of each other could still blend into one shape. I would test a second sensor for that case, make the code less specific to our test doorway, and get the full system together earlier so that we had more time to test.</p></div></div></section>
+<section class="band"><div class="in split"><div><h2>Why a thermal camera</h2><p>We scored three sensors on cost, power and how well they could tell people apart. The thermal camera scored 10, against 3 for a time of flight sensor and 1 for a beam break sensor.</p></div>
+<div><h2>My part</h2><ul><li>Led the three person team</li><li>Designed and routed the circuit board in KiCad, and passed its electrical and design rule checks</li><li>Tested doorway traffic and identified the close spacing errors</li></ul></div></div></section>
+<section class="band plate" style="padding-block:40px"><div class="in next"><a href="../index.html#projects">All projects</a><a href="image-compression.html">Next: Image compression codec</a></div></section>
+</main>
+<footer><div class="in"><span>© 2026 Jestin Concepcion</span><a href="https://www.linkedin.com/in/jestin-concepcion-11b142268/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+<script src="../js/sound-data.js" defer></script><script src="../js/sound.js" defer></script><script src="../js/figures.js" defer></script>
+</body>
+</html>
