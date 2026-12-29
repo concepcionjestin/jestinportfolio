@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headlight beam modeling | Jestin Concepcion</title>
+<meta name="description" content="Six headlight beams inspired by the Toyota Supra, ray traced in Zemax.">
+<meta property="og:title" content="Headlight beam modeling | Jestin Concepcion">
+<meta property="og:description" content="Six headlight beams inspired by the Toyota Supra, ray traced in Zemax.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://concepcionjestin.github.io/jestinportfolio/projects/headlight-beams.html">
+<link rel="canonical" href="https://concepcionjestin.github.io/jestinportfolio/projects/headlight-beams.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231b1c1e'/%3E%3Cpath d='M0 16h16V0' stroke='%23e3122d' stroke-width='3' fill='none'/%3E%3Cpath d='M9 23 23 9' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="../index.html">Jestin Concepcion</a>
+  <nav aria-label="Main">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#coursework">Coursework</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="https://docs.google.com/document/d/1_fGAcaG-Rj20wQx2DhsCV5er49JLk9wd/edit" target="_blank" rel="noopener noreferrer">Résumé</a>
+  </nav>
+</header>
+<main id="main">
+<section class="band top"><div class="in"><h1>Headlight beam modeling</h1><p>I modeled six light beams inspired by the headlights of the Toyota Supra, to study how they project and where they overlap.</p><p class="soft">Zemax OpticStudio, automotive optics</p></div></section>
+<section class="band plate" style="padding-block:clamp(28px,4vw,56px)"><div class="in demo"><div class="beam"><img src="../images/headlights-plain.jpg" alt="A red sports car at night. Its headlights light the road and a wall, and traffic cones cast long shadows." width="1200" height="900"><img id="beam-rays" src="../images/project-headlights.jpg" alt="" width="1200" height="900"></div>
+<div><h2>See what the rays do</h2><p>A ray trace sends out a large number of rays and follows each one until it lands. Where many land, the road is bright. Where something blocks them, there is a shadow.</p>
+<div class="choice" role="group" aria-label="Rays" style="margin-top:20px"><button type="button" data-rays="1" aria-pressed="true">Show the rays</button><button type="button" data-rays="0" aria-pressed="false">Only the light</button></div>
+<p class="note">An illustration rendered for this page on a car shaped after the Supra. It uses about 2,000 rays and a typical low beam shape. It is not my Zemax output.</p></div></div></section>
+<section class="band"><div class="in"><h2>What to look for in a beam</h2><p style="margin-top:16px">A good low beam lights the road without shining into other drivers' eyes.</p>
+<div class="parts"><div class="map"><img src="../images/headlights-plain.jpg" alt="The same scene without rays, with numbers on the lamps, the bright area, the cutoff on the wall and a cone shadow." width="1200" height="900"><span style="left:64.5%;top:46.5%">1</span><span style="left:41%;top:46.5%">2</span><span style="left:4.5%;top:46%">3</span><span style="left:14%;top:68%">4</span></div><ol><li><b>Six lenses</b>Three on each side, each aimed a little differently.</li><li><b>Overlap</b>The six beams add up in the middle of the lane.</li><li><b>Cutoff</b>A sharp edge keeps the light below eye level.</li><li><b>Shadows</b>Lamps close to the road make long shadows.</li></ol></div>
+<p class="soft" style="margin-top:16px;font-size:15px">An illustration, not measured data.</p></div></section><section class="band" style="padding-top:0"><div class="in split"><div><h2>What I studied</h2><p>I used Zemax to trace the six beams and look at how each one projects, and how they combine where they overlap.</p></div>
+<div><h2>What I proposed next</h2><ul><li>Testing adaptive LEDs that change the beam while driving</li><li>Testing tunable lenses that change the beam width</li><li>Measuring beam width, illuminance and glare for each setup</li></ul></div></div></section>
+<section class="band plate" style="padding-block:40px"><div class="in next"><a href="../index.html#projects">All projects</a><a href="kesterite-solar-cells.html">Next: Quantum dots and wells in kesterite solar cells</a></div></section>
+</main>
+<footer><div class="in"><span>© 2026 Jestin Concepcion</span><a href="https://www.linkedin.com/in/jestin-concepcion-11b142268/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+<script src="../js/sound-data.js" defer></script><script src="../js/sound.js" defer></script><script src="../js/figures.js" defer></script>
+</body>
+</html>
